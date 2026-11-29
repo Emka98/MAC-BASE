@@ -1,29 +1,29 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="../static/css/AddMacManyTime.css" />
+    <link rel="stylesheet" th:href="@{/css/AddMacManyTime.css}" />
     <title>MAC DATABASE</title>
   </head>
   <body>
     <header>
-      <img src="../static/img/logo.svg" alt="logo" class="logo" />
+      <img th:src="@{/img/logo.svg}" alt="logo" class="logo" />
       <div class="options">
         <div class="option">
           <span>Nadaj</span>
           <div class="dropdown-menu">
-            <a href="nadaj_seryjnie.html">Nadaj seryjnie</a>
-            <a href="../static/nadanie_jednostkowe.html">Nadaj jednostkowo</a>
+            <a th:href="@{/add_mac_many_time}">Nadaj seryjnie</a>
+            <a th:href="@{/add_mac_one_time}">Nadaj jednostkowo</a>
           </div>
         </div>
 
         <div class="option">
-          <a href="RemoveMac.html">Zwolnij</a>
+          <a th:href="@{/remove_mac}">Zwolnij</a>
         </div>
 
         <div class="option">
-          <a href="../static/wyszukaj.html">Wyszukaj</a>
+          <a th:href="@{/search_mac}">Wyszukaj</a>
         </div>
       </div>
       <div class="logout">
@@ -262,7 +262,7 @@
           </tr>
         </table>
 
-      <img class="background_logo" src="../static/img/logo.svg" alt="background G-CODE logo" />
+      <img class="background_logo" th:src="@{/img/logo.svg}" alt="background G-CODE logo" />
     </article>
     <footer>
       <p>&copy; 2026 MAC DATABASE by Emil Guliński. All rights reserved.</p>

@@ -1,6 +1,5 @@
-@import url("static/css/Main.css");
+@import url(Main.css);
 
-/* --- article --- */
 article {
   position: relative;
   flex-direction: column;
@@ -10,7 +9,6 @@ article {
   width: 100%;
 }
 
-/* Główny kontener */
 .addAdres {
   display: flex;
   flex-direction: row;
@@ -34,7 +32,6 @@ article {
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
 }
 
-/* Kolumny formularza */
 .addTypNyumberAmount,
 .addSerialnumber,
 .notediv {
@@ -56,7 +53,6 @@ article {
   height: 100%;
 }
 
-/* Nagłówki h3 (zjednoczone style) */
 .addAdres h3,
 .addSerialnumber h3 {
   margin-top: 0;
@@ -66,13 +62,11 @@ article {
   color: #111827;
 }
 
-/* Odstępy dla kolejnych nagłówków */
 .addTypNyumberAmount h3:not(:first-child),
 .addSerialnumber h3:not(:first-child) {
   margin-top: 12px;
 }
 
-/* Wspólne style dla pól tekstowych i textarea (.note) */
 .addAdres input,
 .addAdres .note {
   width: 100%;
@@ -94,13 +88,11 @@ article {
     box-shadow 0.2s;
 }
 
-/* Placeholder */
 .addAdres input::placeholder,
 .addAdres .note::placeholder {
   color: #9ca3af;
 }
 
-/* Stan focus */
 .addAdres input:focus,
 .addAdres .note:focus {
   background-color: #ffffff;
@@ -108,14 +100,12 @@ article {
   box-shadow: 0 0 0 3px rgba(156, 163, 175, 0.15);
 }
 
-/* Specyficzne ustawienia dla pola note */
 .note {
   height: 150px;
   resize: vertical;
   padding: 12px;
 }
 
-/* Przycisk */
 .addAdres button {
   width: 100%;
   margin-top: 15px;
@@ -136,14 +126,12 @@ article {
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
 }
 
-/* Najechanie na przycisk */
 .addAdres button:hover {
   background: linear-gradient(180deg, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.8));
   border-color: rgba(0, 0, 0, 0.5);
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
-/* Kliknięcie przycisku */
 .addAdres button:active {
   background: linear-gradient(180deg, #10b935, #0f9605);
   border-color: #047857;

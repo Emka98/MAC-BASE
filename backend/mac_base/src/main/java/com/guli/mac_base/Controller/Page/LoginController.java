@@ -6,6 +6,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
 @Controller
+@RequestMapping("/login")
 public class LoginController {
 
     private UserService userService;
@@ -15,14 +16,14 @@ public class LoginController {
         this.userService = userService;
     }
 
-    @GetMapping("/login")
-    public String LoginController() {
+    @GetMapping()
+    public String Login() {
         return "Login";
     }
 
     @ResponseBody()
-    @PostMapping("/login")
-    public String LoginController(@RequestParam("username") String username, @RequestParam("password") String password) {
+    @PostMapping()
+    public String Login(@RequestParam("username") String username, @RequestParam("password") String password) {
         if (userService.login(username, password)) {
             return "Jesteś zalogowany " + username + " " + password;
         }

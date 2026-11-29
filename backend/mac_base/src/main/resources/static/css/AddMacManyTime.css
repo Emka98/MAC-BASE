@@ -1,6 +1,5 @@
-@import url("static/css/Main.css");
+@import url(Main.css);
 
-/* Główny kontener */
 .addAdres {
   display: flex;
   flex-direction: row;
@@ -24,7 +23,6 @@
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
 }
 
-/* Kolumny formularza */
 .addTypNyumberAmount,
 .addSerialnumber,
 .notediv {
@@ -43,7 +41,6 @@
   height: 100%;
 }
 
-/* Nagłówki h3 (wspólne dla sekcji) */
 .addAdres h3,
 .addSerialnumber h3 {
   margin-top: 0;
@@ -53,7 +50,6 @@
   color: #111827;
 }
 
-/* Odstępy dla kolejnych nagłówków */
 .addTypNyumberAmount h3:not(:first-child),
 .addSerialnumber h3:not(:first-child) {
   margin-top: 12px;
@@ -62,7 +58,6 @@
   margin-top: 10%;
 }
 
-/* Wspólne style dla pól tekstowych i textarea (.note) */
 .addAdres input,
 .addAdres .note {
   width: 100%;
@@ -84,13 +79,11 @@
     box-shadow 0.2s;
 }
 
-/* Placeholder */
 .addAdres input::placeholder,
 .addAdres .note::placeholder {
   color: #9ca3af;
 }
 
-/* Stan focus */
 .addAdres input:focus,
 .addAdres .note:focus {
   background-color: #ffffff;
@@ -98,7 +91,6 @@
   box-shadow: 0 0 0 3px rgba(156, 163, 175, 0.15);
 }
 
-/* Specyficzne ustawienia dla pola note */
 .addAdres .note {
   height: 150px;
   resize: vertical;

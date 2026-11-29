@@ -3,28 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="stylesheet" href="css/nadanie_jednostkowe.css" />
+  <link rel="stylesheet" th:href="@{/css/AddMacManyTime.css}" />
   <title>MAC DATABASE</title>
 </head>
 <body>
 <header>
-  <img src="img/logo.svg" alt="logo" class="logo" />
-
+  <img th:src="@{/img/logo.svg}" alt="logo" class="logo" />
   <div class="options">
     <div class="option">
       <span>Nadaj</span>
       <div class="dropdown-menu">
-        <a href="AddMacOneTime.html">Nadaj seryjnie</a>
-        <a href="AddMacManyTime.html">Nadaj jednostkowo</a>
+        <a th:href="@{/add_mac_one_time}">Nadaj seryjnie</a>
+        <a th:href="@{/add_mac_many_time}">Nadaj jednostkowo</a>
       </div>
     </div>
 
     <div class="option">
-      <a href="RemoveMac.html">Zwolnij</a>
+      <a th:href="@{/remove_mac}">Zwolnij</a>
     </div>
 
     <div class="option">
-      <a href="SearchMac.html">Wyszukaj</a>
+      <a th:href="@{/search_mac}">Wyszukaj</a>
     </div>
   </div>
   <div class="logout">
@@ -87,13 +86,12 @@
       <td>4</td>
       <td>09.06.2012</td>
     </tr>
-    <!-- Tutaj dynamicznie dodawane wiersze z Thymeleaf lub JS -->
     </tbody>
     <tbody id="macTable">
     </tbody>
   </table>
 
-  <img class="background_logo" src="img/logo.svg" alt="background G-CODE logo" />
+  <img class="background_logo" th:src="@{/img/logo.svg}" alt="background G-CODE logo" />
 </article>
 
 <footer>

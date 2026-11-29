@@ -14,7 +14,7 @@ public class MacAddress {
     private String macAddress;
     private boolean returned;
     @ManyToOne()
-    @JoinColumn(name = "device")
+    @JoinColumn(name = "device_id")
     private Device device;
 
     public MacAddress() {

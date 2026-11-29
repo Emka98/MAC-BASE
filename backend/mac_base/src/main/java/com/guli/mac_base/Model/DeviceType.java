@@ -18,7 +18,7 @@ public class DeviceType {
     private String description;
     @ManyToMany()
     @JoinTable(
-            name = "device_type_producers",
+            name = "device_type_producer",
             joinColumns = @JoinColumn(name = "device_type_id"),
             inverseJoinColumns = @JoinColumn(name = "company_id")
     )
