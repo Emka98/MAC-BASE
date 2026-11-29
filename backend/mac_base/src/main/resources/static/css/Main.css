@@ -5,6 +5,20 @@ header {
   font-family: sans-serif;
 }
 
+header {
+  background-color: rgb(236, 236, 236);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 16px;
+
+  position: sticky;
+  top: 0;
+  z-index: 3;
+}
+
+
+
 article {
   position: relative;
   flex-direction: column;
@@ -14,26 +28,13 @@ article {
   width: 100%;
 }
 
-header {
-  background-color: rgb(236, 236, 236);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 16px;
-
-  /* Scrollability */
-  position: sticky;
-  top: 0;
-  z-index: 3;
-}
-
 a {
   text-decoration: none;
   color: inherit;
 }
 
 h2 {
-  font-size: 5vh;
+  font-size: 4vh;
 }
 
 .logo {
@@ -155,25 +156,17 @@ table {
   z-index: 2;
 }
 
-tr:nth-child(odd) {
-  background-color: rgba(200, 200, 200, 0.7);
+table thead {
+  background: rgb(236, 236, 236);
 }
 
-tr:nth-child(even) {
-  background-color: rgba(236, 236, 236, 0.7);
-}
-
-tr:first-child {
-  background-color: rgba(150, 150, 150, 0.7);
-  height: 5vh;
-}
 
 th:first-child {
   width: 8%;
 }
 
-th:nth-child(3) {
-  width: 25%;
+th:nth-child(2) {
+  width: 15%;
 }
 
 th:nth-child(4) {
@@ -182,6 +175,11 @@ th:nth-child(4) {
 
 th:nth-child(5) {
   width: 20%;
+}
+
+
+td{
+  text-align: center;
 }
 
 li {
