@@ -15,7 +15,6 @@ public class MacAddressDto {
     public MacAddressDto(MacAddress macAddress) {
         this.macAddress = macAddress.getMacAddress();
         this.returned = macAddress.isReturned();
-        this.device = macAddress.getDevice();
     }
 
     public String getMacAddress() {

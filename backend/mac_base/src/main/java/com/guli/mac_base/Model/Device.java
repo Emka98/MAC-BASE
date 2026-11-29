@@ -1,5 +1,9 @@
 package com.guli.mac_base.Model;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
+
+
+import java.util.List;
 
 @Entity
 public class Device {
@@ -7,11 +11,16 @@ public class Device {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer deviceId;
+
     @Column(unique = true)
     private Integer serialNumber;
-    @OneToOne()
+
+    @OneToOne
     @JoinColumn(name = "device_type_id")
     private DeviceType deviceType;
+
+    @OneToMany(mappedBy = "device")
+    private List<MacAddress> macAddressList;
 
     public Device() {
     }
@@ -38,5 +47,13 @@ public class Device {
 
     public void setDeviceType(DeviceType deviceType) {
         this.deviceType = deviceType;
+    }
+
+    public List<MacAddress> getMacAddressList() {
+        return macAddressList;
+    }
+
+    public void setMacAddressList(List<MacAddress> macAddressList) {
+        this.macAddressList = macAddressList;
     }
 }

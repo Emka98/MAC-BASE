@@ -12,23 +12,6 @@ public class DeviceDto {
     }
 
     public DeviceDto(Device device) {
-        this.serialNumber = device.getSerialNumber();
-        this.deviceType = device.getDeviceType();
     }
 
-    public Integer getSerialNumber() {
-        return serialNumber;
-    }
-
-    public void setSerialNumber(Integer serialNumber) {
-        this.serialNumber = serialNumber;
-    }
-
-    public DeviceType getDeviceType() {
-        return deviceType;
-    }
-
-    public void setDeviceType(DeviceType deviceType) {
-        this.deviceType = deviceType;
-    }
 }

@@ -1,5 +1,6 @@
 package com.guli.mac_base.Model;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 import org.hibernate.annotations.ColumnTransformer;
 
@@ -8,11 +9,21 @@ public class MacAddress {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    Integer macAddressId;
-    @Column(nullable = false, unique = true, columnDefinition = "macaddr")
+    @Column(name = "mac_address_id")
+    private Integer macAddressId;
+
+    @Column(
+            name = "mac_address",
+            nullable = false,
+            unique = true,
+            columnDefinition = "macaddr"
+    )
     @ColumnTransformer(write = "?::macaddr")
     private String macAddress;
-    private boolean returned;
+
+    @Column(nullable = false)
+    private boolean returned = false;
+
     @ManyToOne()
     @JoinColumn(name = "device_id")
     private Device device;
