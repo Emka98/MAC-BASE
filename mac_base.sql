@@ -1,7 +1,9 @@
+CREATE schema public;
+
 CREATE TYPE role as ENUM (
-    'ROLE_USER',
-    'ROLE_ADMIN',
-    'ROLE_VIEWER'
+    'ROLE_USER'
+    ,'ROLE_ADMIN'
+    ,'ROLE_VIEWER'
     );
 
 CREATE TABLE users (
@@ -25,8 +27,8 @@ CREATE TABLE company_oui (
      , CHECK (oui = trunc(oui))
 );
 
-CREATE TABLE device_typ (
-      device_typ_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY
+CREATE TABLE device_type (
+      device_type_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY
     , name VARCHAR(64) NOT NULL UNIQUE
     , description VARCHAR(255)
     , company_id INTEGER NOT NULL REFERENCES company(company_id)
@@ -35,7 +37,7 @@ CREATE TABLE device_typ (
 CREATE TABLE device (
       device_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY
     , serial_number INTEGER
-    , device_typ_id INTEGER NOT NULL REFERENCES device_typ(device_typ_id)
+    , device_type_id INTEGER NOT NULL REFERENCES device_type(device_type_id)
 );
 
 CREATE TABLE mac_address (
@@ -43,9 +45,12 @@ CREATE TABLE mac_address (
     --first idea it was use mac_address like primary key
     , mac_address macaddr NOT NULL UNIQUE
     , returned boolean NOT NULL DEFAULT FALSE
-    , device_id INTEGER NOT NULL REFERENCES device(device_id)
-    , CONSTRAINT mac_device UNIQUE (device_id, mac_address)
+    , device_id INTEGER REFERENCES device(device_id)
 );
 
-
-
+CREATE TABLE device_type_producer
+(     device_type_producer_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY
+    , device_type_id INTEGER NOT NULL REFERENCES device_type (device_type_id)
+    , company_id INTEGER NOT NULL REFERENCES company (company_id)
+    , CONSTRAINT uq_device_type_producer_pair UNIQUE (device_type_id, company_id)
+);

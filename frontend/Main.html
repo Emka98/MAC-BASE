@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="/css/Main.css" />
+  <title>MAC DATABASE</title>
+</head>
+<body>
+<header>
+  <img th:src="@{/img/logo.svg}" alt="logo" class="logo" />
+
+  <div class="options">
+    <div class="option">
+      <span>Nadaj</span>
+      <div class="dropdown-menu">
+        <a th:href="/#">Nadaj seryjnie</a>
+        <a th:href="/#">Nadaj jednostkowo</a>
+      </div>
+    </div>
+
+    <div class="option">
+      <a th:href="@{/remove_mac}">Zwolnij</a>
+    </div>
+
+    <div class="option">
+      <a th:href="@{/search_mac}">Wyszukaj</a>
+    </div>
+  </div>
+
+  <div class="logout">
+    <form th:action="@{/logout}" method="post">
+      <button type="submit" class="logout_button">Wyloguj</button>
+    </form>
+  </div>
+</header>
+
+<article>
+  <img class="background_logo" th:src="@{/img/logo.svg}" alt="background G-CODE logo" />
+
+  <h2>Ostatnio nadane:</h2>
+
+  <table>
+    <thead>
+    <tr>
+      <th>Lp.</th>
+      <th>Numer seryjny</th>
+      <th>Typ urządzenia</th>
+      <th>Adresy MAC</th>
+      <th>Ilość</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="device, iterStat : ${devices}">
+      <td th:text="${iterStat.count}"></td>
+
+      <td th:text="${device.serialNumber}"></td>
+
+      <td th:text="${device.deviceType != null ? device.deviceType.name : '-'}"></td>
+
+      <td>
+        <ul>
+          <li th:each="mac : ${device.macAddressList}"
+              th:text="${mac.macAddress}">
+          </li>
+        </ul>
+      </td>
+
+      <td th:text="${device.macAddressList != null ? #lists.size(device.macAddressList) : 0}">4</td>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+</article>
+
+<footer>
+  <p>&copy; 2026 MAC DATABASE by Emil Guliński. All rights reserved.</p>
+</footer>
+</body>
+</html>

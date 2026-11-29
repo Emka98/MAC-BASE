@@ -1,95 +1,110 @@
--- Dane testowe dla schematu: users, company, company_oui, device_types, device, mac_address
--- Wymaga PostgreSQL 11+ (funkcja sha256). Uruchamiaj na pustych tabelach.
+-- =========================================
+-- 1. USERS
+-- =========================================
 
--- Opcjonalne czyszczenie (odkomentuj, jeśli chcesz zacząć od zera):
--- TRUNCATE mac_address, device, device_types, company_oui, company, users RESTART IDENTITY CASCADE;
-
--- ---------------------------------------------------------------
--- users (hasła: sha256 w hex = 64 znaki; TYLKO do testów)
--- ---------------------------------------------------------------
 INSERT INTO users (name, password, role) VALUES
-('admin',   encode(sha256('admin123'::bytea),  'hex'), 'ROLE_ADMIN')
-                                              , ('jkowalski', encode(sha256('user123'::bytea),   'hex'), 'ROLE_USER')
-                                              , ('anowak',    encode(sha256('user456'::bytea),   'hex'), 'ROLE_USER')
-                                              , ('viewer',    encode(sha256('viewer123'::bytea), 'hex'), 'ROLE_VIEWER');
+                                             ('admin',  '5e884898da280471d0e56f8dc62927', 'ROLE_ADMIN'),
+                                             ('jan',    '5e884898da280471d0e56f8dc62927', 'ROLE_USER'),
+                                             ('viewer', '5e884898da280471d0e56f8dc62927', 'ROLE_VIEWER');
 
--- ---------------------------------------------------------------
--- company
--- ---------------------------------------------------------------
+
+-- =========================================
+-- 2. COMPANY
+-- =========================================
+
 INSERT INTO company (name) VALUES
-('Cisco Systems, Inc.')
-                                , ('TP-Link Technologies Co., Ltd.')
-                                , ('Ubiquiti Inc.')
-                                , ('MikroTikls SIA')
-                                , ('Dell Inc.')
-                                , ('Hewlett Packard Enterprise');
+                               ('Cisco Systems'),
+                               ('Hewlett Packard Enterprise'),
+                               ('Dell Technologies'),
+                               ('Ubiquiti Inc.'),
+                               ('TP-Link');
 
--- ---------------------------------------------------------------
--- company_oui (ostatnie 3 bajty muszą być zerowe - CHECK)
--- ---------------------------------------------------------------
-INSERT INTO company_oui (oui, company_id)
-SELECT v.oui::macaddr, c.company_id
-FROM (VALUES
-      ('00:00:0c:00:00:00', 'Cisco Systems, Inc.')
-           , ('00:1b:54:00:00:00', 'Cisco Systems, Inc.')
-           , ('50:c7:bf:00:00:00', 'TP-Link Technologies Co., Ltd.')
-           , ('98:da:c4:00:00:00', 'TP-Link Technologies Co., Ltd.')
-           , ('24:5a:4c:00:00:00', 'Ubiquiti Inc.')
-           , ('78:8a:20:00:00:00', 'Ubiquiti Inc.')
-           , ('4c:5e:0c:00:00:00', 'MikroTikls SIA')
-           , ('00:06:5b:00:00:00', 'Dell Inc.')
-           , ('00:1e:c9:00:00:00', 'Dell Inc.')
-           , ('00:01:e6:00:00:00', 'Hewlett Packard Enterprise')
-     ) AS v(oui, company_name)
-         JOIN company c ON c.name = v.company_name;
 
--- ---------------------------------------------------------------
--- device_types
--- ---------------------------------------------------------------
-INSERT INTO device_types (name, description, producer)
-SELECT v.name, v.description, c.company_id
-FROM (VALUES
-      ('Catalyst 9200',   'Przełącznik zarządzalny L3, 24 porty',        'Cisco Systems, Inc.')
-           , ('ISR 4331',        'Router brzegowy',                             'Cisco Systems, Inc.')
-           , ('Archer AX55',     'Router Wi-Fi 6 AX3000',                       'TP-Link Technologies Co., Ltd.')
-           , ('TL-SG108',        'Przełącznik niezarządzalny 8-portowy',        'TP-Link Technologies Co., Ltd.')
-           , ('UniFi U6 Pro',    'Punkt dostępowy Wi-Fi 6',                     'Ubiquiti Inc.')
-           , ('UniFi Dream Machine', 'Router/kontroler UniFi all-in-one',       'Ubiquiti Inc.')
-           , ('hAP ax3',         'Router Wi-Fi 6 RouterOS',                     'MikroTikls SIA')
-           , ('Latitude 5540',   'Laptop biznesowy 15.6"',                      'Dell Inc.')
-     ) AS v(name, description, producer_name)
-         JOIN company c ON c.name = v.producer_name;
+-- =========================================
+-- 3. COMPANY_OUI
+-- =========================================
 
--- ---------------------------------------------------------------
--- device: 5 urządzeń na każdy typ (razem 40)
--- ---------------------------------------------------------------
-INSERT INTO device (serial_number, type)
-SELECT t.device_types_id * 100000 + n * 37, t.device_types_id
-FROM device_types t
-         CROSS JOIN generate_series(1, 5) AS n;
+INSERT INTO company_oui (oui, company_id) VALUES
+                                              ('00:00:0C:00:00:00', 1),
+                                              ('3C:EC:EF:00:00:00', 2),
+                                              ('00:14:22:00:00:00', 3),
+                                              ('FC:EC:DA:00:00:00', 4),
+                                              ('50:C7:BF:00:00:00', 5);
 
--- ---------------------------------------------------------------
--- mac_address
---   * każde urządzenie ma 1 MAC (np. Ethernet)
---   * parzyste device_id mają drugi MAC (np. Wi-Fi)
---   * co czwarty drugi MAC jest oznaczony jako returned = true
---   * prefiks MAC-a = pierwszy OUI producenta, więc dane są spójne
--- ---------------------------------------------------------------
-INSERT INTO mac_address (mac_address, returned, device)
+
+-- =========================================
+-- 4. DEVICE_TYPE
+-- =========================================
+
+INSERT INTO device_type (name, description, company_id) VALUES
+                                                            ('Router',          'Network router',         1),
+                                                            ('Switch',          'Managed network switch', 1),
+                                                            ('Server',          'Rack server',            2),
+                                                            ('Workstation',     'Desktop workstation',    3),
+                                                            ('Access Point',    'Wireless access point',  4),
+                                                            ('Wireless Router', 'Home wireless router',   5);
+
+
+-- =========================================
+-- 5. DEVICE (100 rekordów - PostgreSQL)
+-- =========================================
+
+INSERT INTO device (serial_number, device_type_id)
 SELECT
-    (substr(o.oui::text, 1, 8) || ':' || substr(x.h, 1, 2) || ':' || substr(x.h, 3, 2) || ':' || substr(x.h, 5, 2))::macaddr
-     , (i = 2 AND d.device_id % 4 = 0)
-     , d.device_id
-FROM device d
-         JOIN device_types t ON t.device_types_id = d.type
-         JOIN LATERAL (
-    SELECT oui
-    FROM company_oui
-    WHERE company_id = t.producer
-    ORDER BY company_oui_id
-    LIMIT 1
-    ) o ON true
-         CROSS JOIN generate_series(1, 2) AS i
-         CROSS JOIN LATERAL (SELECT lpad(to_hex(d.device_id * 10 + i), 6, '0') AS h) x
-WHERE i = 1 OR d.device_id % 2 = 0;
+    1000000 + g AS serial_number,
+    ((g - 1) % 6) + 1 AS device_type_id
+FROM generate_series(1, 100) AS g;
 
+
+-- =========================================
+-- 6. MAC_ADDRESS (1..4 MAC na urządzenie, wspólne 3 pierwsze oktety w ramach urządzenia)
+-- =========================================
+
+WITH device_mac_counts AS (
+    SELECT
+        g AS device_id,
+        -- Liczba adresów MAC dla urządzenia: 1, 2, 3 lub 4
+        ((g * 7 + 3) % 4) + 1 AS mac_count,
+        -- Wspólny prefiks (pierwsze 3 oktety) dla danego urządzenia
+        md5('device-prefix-' || g::text) AS prefix_hash
+    FROM generate_series(1, 100) AS g
+),
+     expanded_macs AS (
+         SELECT
+             d.device_id,
+             d.prefix_hash,
+             idx,
+             md5(d.device_id::text || '-' || idx::text) AS suffix_hash
+         FROM device_mac_counts d
+                  CROSS JOIN LATERAL generate_series(1, d.mac_count) AS idx
+     )
+INSERT INTO mac_address (mac_address, returned, device_id)
+SELECT
+    (
+        upper(
+                substring(prefix_hash, 1, 2) || ':' ||
+                substring(prefix_hash, 3, 2) || ':' ||
+                substring(prefix_hash, 5, 2) || ':' ||
+                substring(suffix_hash, 1, 2) || ':' ||
+                substring(suffix_hash, 3, 2) || ':' ||
+                substring(suffix_hash, 5, 2)
+        )
+        )::macaddr AS mac_address,
+    ((device_id + idx) % 5 = 0) AS returned,
+    device_id
+FROM expanded_macs;
+
+
+-- =========================================
+-- 7. DEVICE_TYPE_PRODUCER
+-- =========================================
+
+INSERT INTO device_type_producer (device_type_id, company_id) VALUES
+                                                                  (1, 1),
+                                                                  (2, 1),
+                                                                  (3, 2),
+                                                                  (4, 3),
+                                                                  (5, 4),
+                                                                  (6, 5),
+                                                                  (1, 4),
+                                                                  (2, 3);
