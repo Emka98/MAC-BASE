@@ -168,6 +168,10 @@ table thead {
   background: rgb(236, 236, 236);
 }
 
+tr:nth-child(even) {
+  background: rgba(236, 236, 236, 0.495);
+}
+
 th:first-child {
   width: 8%;
 }
