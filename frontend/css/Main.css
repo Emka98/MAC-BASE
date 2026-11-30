@@ -134,16 +134,27 @@ h2 {
   color: #111827;
 }
 
+.logo_and_table {
+  min-height: 100vh;
+  min-width: 100vb;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 16px;
+  position: sticky;
+  top: 0;
+  z-index: 3;
+}
+
 .background_logo {
   position: absolute;
   top: 0;
   z-index: 1;
-  max-width: 80%;
+  max-width: 90%;
   height: auto;
   opacity: 0.2;
 }
 
-/* Tabel of mac */
 table {
   width: 70%;
   border-collapse: collapse;

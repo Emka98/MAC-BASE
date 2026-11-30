@@ -8,72 +8,258 @@
 </head>
 <body>
 <header>
-  <img th:src="@{/img/logo.svg}" alt="logo" class="logo" />
+  <img src="/img/logo.svg" alt="logo" class="logo" />
 
   <div class="options">
     <div class="option">
       <span>Nadaj</span>
       <div class="dropdown-menu">
-        <a th:href="/#">Nadaj seryjnie</a>
-        <a th:href="/#">Nadaj jednostkowo</a>
+        <a href="/AddMacManyTime.html">Nadaj seryjnie</a>
+        <a href="/AddMacOneTime.html">Nadaj jednostkowo</a>
       </div>
     </div>
 
     <div class="option">
-      <a th:href="@{/remove_mac}">Zwolnij</a>
+      <a href="/RemoveMac.html">Zwolnij</a>
     </div>
 
     <div class="option">
-      <a th:href="@{/search_mac}">Wyszukaj</a>
+      <a href="/SearchMac.html">Wyszukaj</a>
     </div>
   </div>
 
   <div class="logout">
-    <form th:action="@{/logout}" method="post">
+    <form action="/#" method="post">
       <button type="submit" class="logout_button">Wyloguj</button>
     </form>
   </div>
 </header>
 
 <article>
-  <img class="background_logo" th:src="@{/img/logo.svg}" alt="background G-CODE logo" />
-
   <h2>Ostatnio nadane:</h2>
+  <div class="logo_and_table">
+    <img class="background_logo" src="/img/logo.svg" alt="background G-CODE logo" />
+    <table>
+      <thead>
+      <tr>
+        <th>Lp.</th>
+        <th>Numer seryjny</th>
+        <th>Typ urządzenia</th>
+        <th>Adresy MAC</th>
+        <th>Ilość</th>
+      </tr>
+      </thead>
 
-  <table>
-    <thead>
-    <tr>
-      <th>Lp.</th>
-      <th>Numer seryjny</th>
-      <th>Typ urządzenia</th>
-      <th>Adresy MAC</th>
-      <th>Ilość</th>
-    </tr>
-    </thead>
+      <tbody>
+      <tr>
+        <td>1</td>
+        <td>232323</td>
+        <td>Router</td>
+        <td>
+          <ul>
+            <li>23:23:23:23:23:23</li>
+          </ul>
+        </td>
+        <td>4</td>
+        </td>
+      </tr>
 
-    <tbody>
-    <tr th:each="device, iterStat : ${devices}">
-      <td th:text="${iterStat.count}"></td>
-
-      <td th:text="${device.serialNumber}"></td>
-
-      <td th:text="${device.deviceType != null ? device.deviceType.name : '-'}"></td>
-
-      <td>
-        <ul>
-          <li th:each="mac : ${device.macAddressList}"
-              th:text="${mac.macAddress}">
-          </li>
-        </ul>
-      </td>
-
-      <td th:text="${device.macAddressList != null ? #lists.size(device.macAddressList) : 0}">4</td>
-      </td>
-    </tr>
-    </tbody>
-  </table>
+            <tr>
+        <td>1</td>
+        <td>232323</td>
+        <td>Router</td>
+        <td>
+          <ul>
+            <li>23:23:23:23:23:23</li>
+          </ul>
+        </td>
+        <td>4</td>
+        </td>
+      </tr>
+            <tr>
+        <td>1</td>
+        <td>232323</td>
+        <td>Router</td>
+        <td>
+          <ul>
+            <li>23:23:23:23:23:23</li>
+          </ul>
+        </td>
+        <td>4</td>
+        </td>
+      </tr>
+            <tr>
+        <td>1</td>
+        <td>232323</td>
+        <td>Router</td>
+        <td>
+          <ul>
+            <li>23:23:23:23:23:23</li>
+          </ul>
+        </td>
+        <td>4</td>
+        </td>
+      </tr>
+            <tr>
+        <td>1</td>
+        <td>232323</td>
+        <td>Router</td>
+        <td>
+          <ul>
+            <li>23:23:23:23:23:23</li>
+          </ul>
+        </td>
+        <td>4</td>
+        </td>
+      </tr>
+            <tr>
+        <td>1</td>
+        <td>232323</td>
+        <td>Router</td>
+        <td>
+          <ul>
+            <li>23:23:23:23:23:23</li>
+          </ul>
+        </td>
+        <td>4</td>
+        </td>
+      </tr>
+            <tr>
+        <td>1</td>
+        <td>232323</td>
+        <td>Router</td>
+        <td>
+          <ul>
+            <li>23:23:23:23:23:23</li>
+          </ul>
+        </td>
+        <td>4</td>
+        </td>
+      </tr>
+            <tr>
+        <td>1</td>
+        <td>232323</td>
+        <td>Router</td>
+        <td>
+          <ul>
+            <li>23:23:23:23:23:23</li>
+          </ul>
+        </td>
+        <td>4</td>
+        </td>
+      </tr>
+            <tr>
+        <td>1</td>
+        <td>232323</td>
+        <td>Router</td>
+        <td>
+          <ul>
+            <li>23:23:23:23:23:23</li>
+          </ul>
+        </td>
+        <td>4</td>
+        </td>
+      </tr>
+            <tr>
+        <td>1</td>
+        <td>232323</td>
+        <td>Router</td>
+        <td>
+          <ul>
+            <li>23:23:23:23:23:23</li>
+          </ul>
+        </td>
+        <td>4</td>
+        </td>
+      </tr>
+            <tr>
+        <td>1</td>
+        <td>232323</td>
+        <td>Router</td>
+        <td>
+          <ul>
+            <li>23:23:23:23:23:23</li>
+          </ul>
+        </td>
+        <td>4</td>
+        </td>
+      </tr>
+            <tr>
+        <td>1</td>
+        <td>232323</td>
+        <td>Router</td>
+        <td>
+          <ul>
+            <li>23:23:23:23:23:23</li>
+          </ul>
+        </td>
+        <td>4</td>
+        </td>
+      </tr>
+            <tr>
+        <td>1</td>
+        <td>232323</td>
+        <td>Router</td>
+        <td>
+          <ul>
+            <li>23:23:23:23:23:23</li>
+          </ul>
+        </td>
+        <td>4</td>
+        </td>
+      </tr>
+            <tr>
+        <td>1</td>
+        <td>232323</td>
+        <td>Router</td>
+        <td>
+          <ul>
+            <li>23:23:23:23:23:23</li>
+          </ul>
+        </td>
+        <td>4</td>
+        </td>
+      </tr>
+            <tr>
+        <td>1</td>
+        <td>232323</td>
+        <td>Router</td>
+        <td>
+          <ul>
+            <li>23:23:23:23:23:23</li>
+          </ul>
+        </td>
+        <td>4</td>
+        </td>
+      </tr>
+            <tr>
+        <td>1</td>
+        <td>232323</td>
+        <td>Router</td>
+        <td>
+          <ul>
+            <li>23:23:23:23:23:23</li>
+          </ul>
+        </td>
+        <td>4</td>
+        </td>
+      </tr>
+            <tr>
+        <td>1</td>
+        <td>232323</td>
+        <td>Router</td>
+        <td>
+          <ul>
+            <li>23:23:23:23:23:23</li>
+          </ul>
+        </td>
+        <td>4</td>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
 </article>
-
 <footer>
   <p>&copy; 2026 MAC DATABASE by Emil Guliński. All rights reserved.</p>
 </footer>
