@@ -6,20 +6,15 @@
   align-items: stretch;
   justify-content: space-between;
   gap: 25px;
-
-  margin-top: 20px;
+  margin: 20px auto 0;
   width: 100%;
-  max-width: 40%;
+  max-width: 900px;
   padding: 25px;
-
   background-color: #ffffff;
   border: 1px solid #e5e7eb;
   border-radius: 12px;
-
-  box-sizing: border-box;
   font-family: Arial, sans-serif;
   color: #222222;
-
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
 }
 
@@ -48,32 +43,29 @@
   font-size: 14px;
   font-weight: 600;
   color: #111827;
+  text-align: center;
 }
 
 .addTypNyumberAmount h3:not(:first-child),
 .addSerialnumber h3:not(:first-child) {
   margin-top: 12px;
 }
+
 .addSerialnumber button {
-  margin-top: 10%;
+  margin-top: 16px;
 }
 
 .addAdres input,
 .addAdres .note {
   width: 100%;
   padding: 11px 12px;
-
   background-color: #f9fafb;
   color: #333333;
-
   border: 1px solid #d1d5db;
   border-radius: 7px;
-
-  box-sizing: border-box;
   outline: none;
   font-size: 14px;
   font-family: Arial, sans-serif;
-
   transition:
     border-color 0.2s,
     box-shadow 0.2s;
@@ -97,6 +89,13 @@
   padding: 12px;
 }
 
-.background_logo {
-  margin-top: 50vh;
+@media (max-width: 900px) {
+  .addAdres {
+    flex-direction: column;
+    max-width: 95%;
+  }
+
+  .table_wrapper {
+    width: 95%;
+  }
 }

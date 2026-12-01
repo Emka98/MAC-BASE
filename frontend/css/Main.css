@@ -1,8 +1,16 @@
 @import url(Buttons.css);
 
+* {
+  box-sizing: border-box;
+}
+
 body,
 header {
   font-family: sans-serif;
+}
+
+body {
+  margin: 0;
 }
 
 header {
@@ -13,15 +21,15 @@ header {
   font-size: 16px;
   position: sticky;
   top: 0;
-  z-index: 3;
+  z-index: 10;
 }
 
 article {
   position: relative;
-  flex-direction: column;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   width: 100%;
 }
 
@@ -31,7 +39,9 @@ a {
 }
 
 h2 {
-  font-size: 4vh;
+  font-size: clamp(24px, 4vh, 42px);
+  text-align: center;
+  margin: 20px auto;
 }
 
 .logo {
@@ -53,21 +63,15 @@ h2 {
   position: relative;
   width: auto;
   padding: 12px 18px;
-
   border: 2px solid #c8c8c8;
   border-radius: 8px;
-
   background: linear-gradient(180deg, #ffffff, #eeeeee);
   color: #222;
-
   font-weight: 600;
   text-align: center;
-
   cursor: pointer;
   user-select: none;
-
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
-
   transition:
     background 0.2s ease,
     border-color 0.2s ease,
@@ -91,7 +95,6 @@ h2 {
   top: calc(100% + 6px);
   left: 50%;
   transform: translateX(-50%);
-
   min-width: 190px;
   background-color: #ffffff;
   border: 1px solid #d1d5db;
@@ -135,73 +138,86 @@ h2 {
 }
 
 .logo_and_table {
-  min-height: 100vh;
-  min-width: 100vb;
+  position: relative;
+  width: 75%;
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: flex-start;
   font-size: 16px;
-  position: sticky;
-  top: 0;
-  z-index: 3;
+  z-index: 2;
+}
+
+.table_wrapper {
+  position: relative;
+  width: 50%;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  z-index: 2;
+}
+
+.table_wrapper table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  font-family: sans-serif;
+  position: relative;
+  z-index: 2;
 }
 
 .background_logo {
   position: absolute;
-  top: 0;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60%;
+  height: 80%;
+  object-fit: contain;
   z-index: 1;
-  max-width: 90%;
-  height: auto;
   opacity: 0.2;
-}
-
-table {
-  width: 70%;
-  border-collapse: collapse;
-  font-family: sans-serif;
-  position: relative;
-  top: 0;
-  z-index: 2;
+  pointer-events: none;
 }
 
 table thead {
   background: rgb(236, 236, 236);
 }
 
+th,
+td {
+  text-align: center;
+  padding: 10px 12px;
+}
+
 tr:nth-child(even) {
   background: rgba(236, 236, 236, 0.495);
 }
 
-th:first-child {
-  width: 8%;
+th:nth-child(1) {
+  width: 10%;
 }
 
 th:nth-child(2) {
-  width: 15%;
-}
-
-th:nth-child(4) {
-  width: 8%;
-}
-
-th:nth-child(5) {
   width: 20%;
 }
 
-td {
-  text-align: center;
+th:nth-child(4) {
+  width: 30%;
 }
 
+th:nth-child(5) {
+  width: 10%;
+}
+
+ul,
 li {
   list-style: none;
-
   background-color: transparent;
 }
 
 ul {
-  background-color: transparent;
-  list-style: none;
   padding: 0;
+  margin: 0;
 }
 
 footer {
