@@ -37,29 +37,44 @@
 
     <article>
       <form action="/device/addDevice" method="POST" class="addAdres">
+        <div class="addTypNyumberAmount">
+          <h3>Typ urządzenia:</h3>
+          <input
+            type="text"
+            name="deviceType"
+            placeholder="Tu wpisz typ urządzenia"
+            style="text-align: center;"
+          />
 
-          <div class="addTypNyumberAmount">
-            <h3>Typ urzadzenia:</h3>
-            <input type="text" placeholder="Typ urządzenia np. GM-12">
-            <h3>Numer urzadzenia:</h3>
-            <input type="text" placeholder="Numer SN z tabliczki">
-            <h3>Ilosc adresow:</h3>
-            <input type="text" placeholder="Tu wpisz ilość niezbędnych mac-adresów">
-          </div>
+          <h3>Numer urządzenia:</h3>
+          <input
+            type="text"
+            name="deviceNumber"
+            placeholder="Tu wpisz numer urządzenia"
+            style="text-align: center;"
+          />
 
-          <div class="notediv">
-            <h3>Notatka:</h3>
-            <input type="text" placeholder="Notatka" class="note">
-          </div>
+          <h3>Ilość adresów:</h3>
+          <input
+            type="number"
+            name="addressCount"
+            placeholder="Tu wpisz ilość adresów"
+            style="text-align: center;"
+            value="1"
+            min="1"
+            step="1"
+          />
+        </div>
+        <div class="notediv">
+          <h3>Notatka:</h3>
+          <textarea
+            name="note"
+            placeholder="Tu wpisz notatkę"
+            style="text-align: left"
 
-          <div class="addSerialnumber">
-            <h3>Numer poczatkowy:</h3>
-            <input type="text" placeholder="Pierwszy numer z serji">
-            <h3>Ilosc urzadzen:</h3>
-            <input type="text" placeholder="Ilość w serji">
-            <button>Przydziel</button>
-          </div>
-
+          ></textarea>
+          <button type="submit">Przydziel</button>
+        </div>
       </form>
 
         <h2>Ostatnie 10 nadanych:</h2>

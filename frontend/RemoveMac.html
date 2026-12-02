@@ -37,7 +37,32 @@
 
     <article>
       <form action="/device/addDevice" method="POST" class="addAdres">
-  
+        <div class="addTypNyumberAmount">
+          <h3>Firma:</h3>
+          <input
+            type="text"
+            name="deviceType"
+            placeholder="Tu wpisz typ urządzenia"
+          />
+
+          <h3>Numer urządzenia:</h3>
+          <input
+            type="text"
+            name="deviceNumber"
+            placeholder="Tu wpisz numer urządzenia"
+          />
+
+          <h3>Mac address do usunięcia:</h3>
+          <input
+            ype="text"
+            name="mac_address"
+            placeholder="Tu wpisz ilość adresów"
+          />
+
+          <div class="div_clear_all">
+            <h3>Czy usunąć wszystkie mac addres:</h3>
+            <input type="checkbox" name="clear_all_mac" value="true" >
+          </div>
           <button type="submit">Przydziel</button>
         </div>
       </form>

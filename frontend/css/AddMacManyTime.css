@@ -32,8 +32,10 @@
   justify-content: space-between;
 }
 
-.notediv input {
+.notediv textarea {
   height: 100%;
+  resize: none;
+  
 }
 
 .addAdres h3,
@@ -56,7 +58,7 @@
 }
 
 .addAdres input,
-.addAdres .note {
+.addAdres textarea {
   width: 100%;
   padding: 11px 12px;
   background-color: #f9fafb;
@@ -69,6 +71,10 @@
   transition:
     border-color 0.2s,
     box-shadow 0.2s;
+}
+
+.note{
+  margin-bottom: 15px;
 }
 
 .addAdres input::placeholder,
