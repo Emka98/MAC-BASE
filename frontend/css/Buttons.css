@@ -22,23 +22,16 @@ button:active {
 
 .logout button {
   margin-top: 0px;
-  width: 100%;
-  padding: 12px 18px;
-
   border: 2px solid #b91c1c;
   border-radius: 8px;
-
   background: linear-gradient(180deg, #ef4444, #b91c1c);
   color: whitesmoke;
-
   font-size: 16px;
   font-weight: 600;
   font-family: sans-serif;
   text-align: center;
-
   cursor: pointer;
   user-select: none;
-
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
 
   transition:

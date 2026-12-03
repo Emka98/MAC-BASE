@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="/css/AddMacManyTime.css" />
+    <link rel="stylesheet" href="/css/RemoveMac.css" />
     <title>MAC DATABASE</title>
   </head>
   <body>
@@ -42,7 +42,7 @@
           <input
             type="text"
             name="deviceType"
-            placeholder="Tu wpisz typ urządzenia"
+            placeholder="Tu wpisz nazwę firmy"
           />
 
           <h3>Numer urządzenia:</h3>
@@ -51,19 +51,18 @@
             name="deviceNumber"
             placeholder="Tu wpisz numer urządzenia"
           />
+        </div>
 
+        <div>
           <h3>Mac address do usunięcia:</h3>
           <input
-            ype="text"
+            type="text"
             name="mac_address"
-            placeholder="Tu wpisz ilość adresów"
+            placeholder="Tu wpisz adres który chcesz usunąc"
           />
-
-          <div class="div_clear_all">
-            <h3>Czy usunąć wszystkie mac addres:</h3>
+            <h3>Usuń wszystkie przydzielone mac addressy:</h3>
             <input type="checkbox" name="clear_all_mac" value="true" >
-          </div>
-          <button type="submit">Przydziel</button>
+        <button type="submit">Przydziel</button>
         </div>
       </form>
 

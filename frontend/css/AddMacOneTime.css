@@ -24,15 +24,12 @@
   display: flex;
   flex-direction: column;
   flex: 1;
+  min-width: 0; /* Prevents flex items from breaking layout on overflow */
 }
 
 .addTypNyumberAmount,
 .addSerialnumber {
   justify-content: space-between;
-}
-
-.notediv textarea {
-  height: 100%;
 }
 
 .addAdres h3,
@@ -51,13 +48,8 @@
   margin-top: 12px;
 }
 
-.addSerialnumber button {
-  margin-top: 16px;
-}
-
 .addAdres input,
-.addAdres textarea,
-.addAdres .note {
+.addAdres textarea {
   width: 100%;
   padding: 11px 12px;
   background-color: #f9fafb;
@@ -67,34 +59,27 @@
   outline: none;
   font-size: 14px;
   font-family: Arial, sans-serif;
-  transition:
-    border-color 0.2s,
-    box-shadow 0.2s;
+  box-sizing: border-box;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .addAdres input::placeholder,
-.addAdres textarea::placeholder,
-.addAdres .note::placeholder {
+.addAdres textarea::placeholder {
   color: #9ca3af;
 }
 
 .addAdres input:focus,
-.addAdres textarea:focus,
-.addAdres .note:focus {
+.addAdres textarea:focus {
   background-color: #ffffff;
   border-color: #9ca3af;
   box-shadow: 0 0 0 3px rgba(156, 163, 175, 0.15);
 }
 
-.addAdres .note {
-  height: 150px;
-  resize: vertical;
-  padding: 12px;
-}
-
-.notediv textarea{
-  margin-bottom: 5%;
+.addAdres textarea {
+  height: 100%;
+  min-height: 150px;
   resize: none;
+  margin-bottom: 2%;
 }
 
 @media (max-width: 900px) {

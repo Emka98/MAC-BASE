@@ -16,12 +16,14 @@ body {
 header {
   background-color: rgb(236, 236, 236);
   display: flex;
-  justify-content: center;
+  justify-content: flex-start; /* Utrzymuje elementy po lewej stronie */
   align-items: center;
   font-size: 16px;
   position: sticky;
   top: 0;
   z-index: 10;
+  padding: 0 20px;
+  height: 100px; /* Opcjonalnie: stała wysokość nagłówka dla lepszego centrowania w pionie */
 }
 
 article {
@@ -47,16 +49,19 @@ h2 {
 .logo {
   height: 80px;
   width: 80px;
-  margin-right: 2%;
+  margin-right: 20px;
   margin-left: 1%;
 }
 
 .options {
   display: flex;
   align-items: center;
-  margin-right: auto;
   gap: 15px;
-  padding-right: 45px;
+}
+
+/* Kluczowa zmiana: przepycha kontener wylogowania na samą prawą stronę */
+.logout {
+  margin-left: auto;
 }
 
 .option {
@@ -228,4 +233,55 @@ footer {
   align-items: center;
   font-size: 15px;
   padding: 10px;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.1));
+  color: #f9f9f9;
+  font-size: 16px;
+  border: 2px solid rgba(0, 0, 0, 0.3);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.25s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+button:hover {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.4));
+}
+
+button:active {
+  background: linear-gradient(180deg, #10b935, #0f9605);
+  border-color: #047857;
+}
+
+.logout button {
+  margin-top: 0px;
+  padding: 12px 24px; /* Dodano trochę szerokości, by przycisk wyglądał naturalnie */
+  border: 2px solid #b91c1c;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #ef4444, #b91c1c);
+  color: whitesmoke;
+  font-size: 16px;
+  font-weight: 600;
+  font-family: sans-serif;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.logout button:hover {
+  background: linear-gradient(180deg, #dc2626, #991b1b);
+}
+
+.logout button:active {
+  background: linear-gradient(180deg, #450000, #c70021);
+  border-color: #047857;
 }
