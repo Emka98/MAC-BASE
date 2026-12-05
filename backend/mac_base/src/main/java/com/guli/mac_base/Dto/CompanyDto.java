@@ -9,6 +9,10 @@ public class CompanyDto {
     public CompanyDto() {
     }
 
+    public CompanyDto(String name) {
+        this.name = name;
+    }
+
     public CompanyDto(Company company) {
         this.name = company.getName();
     }

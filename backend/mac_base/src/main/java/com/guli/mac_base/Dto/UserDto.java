@@ -12,6 +12,12 @@ public class UserDto {
     public UserDto() {
     }
 
+    public UserDto(String name, String password, Role role) {
+        this.name = name;
+        this.password = password;
+        this.role = role;
+    }
+
     public UserDto(User user) {
         name = user.getName();
         password = user.getPassword();

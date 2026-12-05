@@ -12,6 +12,12 @@ public class MacAddressDto {
     public MacAddressDto() {
     }
 
+    public MacAddressDto(String macAddress, boolean returned, Device device) {
+        this.macAddress = macAddress;
+        this.returned = returned;
+        this.device = device;
+    }
+
     public MacAddressDto(MacAddress macAddress) {
         this.macAddress = macAddress.getMacAddress();
         this.returned = macAddress.isReturned();

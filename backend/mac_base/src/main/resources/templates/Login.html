@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<html lang="pl">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>MAC-DATABASE</title>
-    <link rel="stylesheet" th:href="@{/css/Login.css}" />
+    <link rel="stylesheet" href="/css/Login.css" />
   </head>
 
   <body>
@@ -17,12 +17,7 @@
       <div class="login">
         <h2>Zaloguj się</h2>
 
-        <form
-          class="login-form"
-          id="login-form"
-          action="/login"
-          method="post"
-        >
+        <form class="login-form" id="login-form" action="/#" method="post">
           <div class="input_zone">
             <div class="form-group">
               <label for="username">Nazwa użytkownika:</label>
@@ -40,7 +35,5 @@
       </div>
     </div>
   </body>
-  <footer>
-    <p>&copy; 2026 MAC DATABASE by Emil Guliński. All rights reserved.</p>
-  </footer>
+  <footer><p>&copy; 2026 MAC DATABASE by Emil Guliński.</p></footer>
 </html>

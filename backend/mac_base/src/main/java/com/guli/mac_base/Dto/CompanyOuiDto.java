@@ -11,6 +11,10 @@ public class CompanyOuiDto {
     public CompanyOuiDto() {
     }
 
+    public CompanyOuiDto(String oui, Company company) {
+        this.oui = oui;
+    }
+
     public CompanyOuiDto(CompanyOui companyOui) {
         this.oui = companyOui.getOui();
         this.company = companyOui.getCompany();

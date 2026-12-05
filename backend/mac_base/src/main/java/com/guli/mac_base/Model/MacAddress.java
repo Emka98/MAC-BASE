@@ -24,7 +24,7 @@ public class MacAddress {
     @Column(nullable = false)
     private boolean returned = false;
 
-    @ManyToOne()
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "device_id")
     private Device device;
 
@@ -55,11 +55,5 @@ public class MacAddress {
         this.returned = returned;
     }
 
-    public Device getDevice() {
-        return device;
-    }
 
-    public void setDevice(Device device) {
-        this.device = device;
-    }
 }

@@ -1,35 +1,21 @@
 @import url(Main.css);
 
-article {
-  position: relative;
-  flex-direction: column;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-}
-
 .addAdres {
   display: flex;
   flex-direction: row;
   align-items: stretch;
   justify-content: space-between;
   gap: 25px;
-
-  margin-top: 20px;
+  margin: 20px auto 0;
   width: 100%;
-  max-width: 40%;
+  max-width: 650px;
   padding: 25px;
-
-  background-color: transparent;
-  border: 1px solid transparent;
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
   border-radius: 12px;
-
-  box-sizing: border-box;
   font-family: Arial, sans-serif;
-  color: black;
-
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+  color: #222222;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
 }
 
 .addTypNyumberAmount,
@@ -41,16 +27,9 @@ article {
   min-width: 0;
 }
 
-.addTypNyumberAmount {
-  justify-content: space-between;
-}
-
+.addTypNyumberAmount,
 .addSerialnumber {
   justify-content: space-between;
-}
-
-.notediv input {
-  height: 100%;
 }
 
 .addAdres h3,
@@ -60,6 +39,7 @@ article {
   font-size: 14px;
   font-weight: 600;
   color: #111827;
+  text-align: center;
 }
 
 .addTypNyumberAmount h3:not(:first-child),
@@ -67,26 +47,27 @@ article {
   margin-top: 12px;
 }
 
-.addAdres input,
-.addAdres .note {
+.addSerialnumber button {
+  margin-top: 16px;
+}
+
+.addAdres input {
   width: 100%;
   padding: 11px 12px;
-
   background-color: #f9fafb;
+  text-align: center;
   color: #333333;
-
   border: 1px solid #d1d5db;
   border-radius: 7px;
-
-  box-sizing: border-box;
   outline: none;
   font-size: 14px;
   font-family: Arial, sans-serif;
-
   transition:
     border-color 0.2s,
     box-shadow 0.2s;
 }
+
+
 
 .addAdres input::placeholder,
 .addAdres .note::placeholder {
@@ -100,44 +81,19 @@ article {
   box-shadow: 0 0 0 3px rgba(156, 163, 175, 0.15);
 }
 
-.note {
+.addAdres .note {
   height: 150px;
   resize: vertical;
   padding: 12px;
 }
 
-.addAdres button {
-  width: 100%;
-  margin-top: 15px;
-  padding: 12px 18px;
+@media (max-width: 650px) {
+  .addAdres {
+    flex-direction: column;
+    max-width: 95%;
+  }
 
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.1));
-  color: #f9f9f9;
-
-  border: 1px solid rgba(0, 0, 0, 0.5);
-  border-radius: 8px;
-
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 0.3px;
-
-  cursor: pointer;
-  transition: all 0.25s ease;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-}
-
-.addAdres button:hover {
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.8));
-  border-color: rgba(0, 0, 0, 0.5);
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-}
-
-.addAdres button:active {
-  background: linear-gradient(180deg, #10b935, #0f9605);
-  border-color: #047857;
-  color: #ffffff;
-}
-
-.background_logo {
-  margin-top: 50vh;
+  .table_wrapper {
+    width: 95%;
+  }
 }

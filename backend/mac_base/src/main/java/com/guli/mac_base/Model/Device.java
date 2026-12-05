@@ -3,6 +3,7 @@ import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Entity
@@ -23,6 +24,13 @@ public class Device {
     private List<MacAddress> macAddressList;
 
     public Device() {
+    }
+
+    public Device(Integer deviceId, Integer serialNumber, DeviceType deviceType, List<MacAddress> macAddressList) {
+        this.deviceId = deviceId;
+        this.serialNumber = serialNumber;
+        this.deviceType = deviceType;
+        this.macAddressList = macAddressList;
     }
 
     public Integer getDeviceId() {
