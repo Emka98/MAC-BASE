@@ -1,0 +1,94 @@
+@import url(Main.css);
+
+.addAdres {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 25px;
+  margin: 20px auto 0;
+  width: 100%;
+  max-width: 600px;
+  padding: 25px;
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  font-family: Arial, sans-serif;
+  color: #222222;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+.addTypNyumberAmount,
+.addSerialnumber,
+.notediv {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0; /* Prevents flex items from breaking layout on overflow */
+}
+
+.addTypNyumberAmount,
+.addSerialnumber {
+  justify-content: space-between;
+}
+
+.addAdres h3,
+.addSerialnumber h3,
+.notediv h3 {
+  margin-top: 0;
+  margin-bottom: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #111827;
+  text-align: center;
+}
+
+.addTypNyumberAmount h3:not(:first-child),
+.addSerialnumber h3:not(:first-child) {
+  margin-top: 12px;
+}
+
+.addAdres input,
+.addAdres textarea {
+  width: 100%;
+  padding: 11px 12px;
+  background-color: #f9fafb;
+  color: #333333;
+  border: 1px solid #d1d5db;
+  border-radius: 7px;
+  outline: none;
+  font-size: 14px;
+  font-family: Arial, sans-serif;
+  box-sizing: border-box;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.addAdres input::placeholder,
+.addAdres textarea::placeholder {
+  color: #9ca3af;
+}
+
+.addAdres input:focus,
+.addAdres textarea:focus {
+  background-color: #ffffff;
+  border-color: #9ca3af;
+  box-shadow: 0 0 0 3px rgba(156, 163, 175, 0.15);
+}
+
+.addAdres textarea {
+  height: 100%;
+  min-height: 150px;
+  resize: none;
+  margin-bottom: 2%;
+}
+
+@media (max-width: 900px) {
+  .addAdres {
+    flex-direction: column;
+    max-width: 95%;
+  }
+
+  .table_wrapper {
+    width: 95%;
+  }
+}

@@ -1,0 +1,29 @@
+package com.guli.mac_base.Service;
+
+import com.guli.mac_base.Dto.CompanyOuiDto;
+import com.guli.mac_base.Model.CompanyOui;
+import com.guli.mac_base.Repository.CompanyOuiRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+@Service
+public class CompanyOuiService{
+
+    private CompanyOuiRepository companyOuiRepository;
+
+    @Autowired()
+    public CompanyOuiService(CompanyOuiRepository companyOuiRepository) {
+        this.companyOuiRepository = companyOuiRepository;
+    }
+
+    public void addCompanyOui(CompanyOuiDto companyOuiDto){
+        CompanyOui companyOui = new CompanyOui(companyOuiDto);
+        this.companyOuiRepository.save(companyOui);
+    }
+
+    public void deleteComapanyOui(CompanyOuiDto companyOuiDto){
+    }
+
+    public void updateComapnyOui(CompanyOuiDto companyOuiDto){}
+
+}

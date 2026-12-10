@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/css/RemoveMac.css" />
+    <title>MAC DATABASE</title>
+  </head>
+  <body>
+    <header>
+      <img src="/img/logo.svg" alt="logo" class="logo" />
+
+      <div class="options">
+        <div class="option">
+          <span>Nadaj</span>
+          <div class="dropdown-menu">
+            <a th:href="@{/add_mac_many_time}">Nadaj seryjnie</a>
+            <a th:href="@{/add_mac_one_time}">Nadaj jednostkowo</a>
+          </div>
+        </div>
+
+        <div class="option">
+          <a th:href="@{/remove_mac}">Zwolnij</a>
+        </div>
+
+        <div class="option">
+          <a th:href="@{/search_mac}">Wyszukaj</a>
+        </div>
+      </div>
+
+      <div class="logout">
+        <form th:action="@{/#}" method="post">
+          <button type="submit" class="logout_button">Wyloguj</button>
+        </form>
+      </div>
+    </header>
+
+    <article>
+      <form th:action="@{/device/addDevice}" method="POST" class="addAdres">
+        <div class="addTypNyumberAmount">
+          <h3>Firma:</h3>
+          <input
+            type="text"
+            name="deviceType"
+            placeholder="Tu wpisz nazwę firmy"
+          />
+
+          <h3>Numer urządzenia:</h3>
+          <input
+            type="text"
+            name="deviceNumber"
+            placeholder="Tu wpisz numer urządzenia"
+          />
+        </div>
+
+        <div>
+          <h3>Mac address do usunięcia:</h3>
+          <input
+            type="text"
+            name="mac_address"
+            placeholder="Tu wpisz adres który chcesz usunąc"
+          />
+            <h3>Usuń wszystkie przydzielone mac addressy:</h3>
+            <input type="checkbox" name="clear_all_mac" value="true" >
+        <button type="submit">Usuń</button>
+        </div>
+      </form>
+      <h2 th:if="${not #lists.isEmpty(devices)}">Ostatnie 10 usuniętych:</h2>
+  <div class="logo_and_table">
+    <img class="background_logo" src="/img/logo.svg" alt="background G-CODE logo" />
+    <table th:if="${not #lists.isEmpty(devices)}">
+      <thead>
+      <tr>
+        <th>Lp.</th>
+        <th>Numer seryjny</th>
+        <th>Typ urządzenia</th>
+        <th>Adresy MAC</th>
+        <th>Ilość</th>
+      </tr>
+      </thead>
+
+      <tbody>
+      <tr th:each="device, ite : ${devices}" th:object="${device}">
+        <td th:text="${ite.count}"></td>
+        <td th:text="*{serialNumber}"></td>
+        <td th:text="*{deviceType.getName()}"></td>
+        <td>
+          <ul th:each="mac : ${device.macAddressList}" th:object="${mac}">
+            <li th:text="*{macAddress}"></li>
+          </ul>
+        </td>
+        <td th:text="${device.macAddressList.size()}"></td>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</article>
+    <footer>
+      <p>&copy; 2026 MAC DATABASE by Emil Guliński. All rights reserved.</p>
+    </footer>
+  </body>
+</html>
