@@ -22,18 +22,19 @@ public class CompanyController {
 
     @ResponseBody()
     @GetMapping("/show")
-    public List<CompanyDto> showCompany(){
-        return this.companyService.
+    public List<CompanyDto> showAllCompany(){
+        return this.companyService.showAllCompany();
     }
 
+    @ResponseBody()
     @PostMapping("/add")
-    public void addCompany(@RequestBody CompanyDto companyDto){
-        this.companyService.addCompany(companyDto);
+    public boolean addCompany(@RequestBody CompanyDto companyDto){
+        return this.companyService.addCompany(companyDto);
     }
 
     @PostMapping("/delete")
-    public void deleteCompany(@RequestBody CompanyDto companyDto){
-        this.companyService.addCompany(companyDto);
+    public boolean deleteCompany(@RequestBody CompanyDto companyDto){
+        return this.companyService.addCompany(companyDto);
     }
 
     @PostMapping("/update")

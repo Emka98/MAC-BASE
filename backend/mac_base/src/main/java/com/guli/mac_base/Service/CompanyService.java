@@ -2,7 +2,9 @@ package com.guli.mac_base.Service;
 
 import com.guli.mac_base.Dto.CompanyDto;
 import com.guli.mac_base.Model.Company;
+import com.guli.mac_base.Model.User;
 import com.guli.mac_base.Repository.CompanyRepository;
+import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -18,20 +20,27 @@ public class CompanyService {
     this.companyRepository = companyRepository;
     }
 
-
-    public void addCompany(CompanyDto companyDto){
-        Company company = new Company(companyDto);
-        this.companyRepository.save(company);
+    public boolean addCompany(CompanyDto companyDto) {
+        return this.companyRepository.findByName(companyDto.getName())
+                .map(comapany -> false).orElse(this.companyRepository.save(new Company(companyDto);
+                return true)) ;
     }
 
-    public void deleteCompany(CompanyDto companyDto){
-        Company company = new Company(companyDto);
-        this.companyRepository.delete(company);
+    @Transactional
+    public boolean deleteComapny(CompanyDto companyDto){
+        return this.companyRepository.findByName(companyDto.getName())
+                .map(company -> {this.companyRepository.delete(company);
+                return true;})
+                .orElse(false);
     }
 
-    public void updateCompany(CompanyDto companyDto){
+    public void updateCompany(List<CompanyDto> listCompanyDto){
     }
 
-    public List<CompanyDto> showompany(CompanyDto companyDto){
-        return this.companyRepository.
+    public List<CompanyDto> showAllCompany(){
+        return this.companyRepository.findAll()
+                .stream()
+                .map(CompanyDto::new)
+                .toList();
+    }
 }
