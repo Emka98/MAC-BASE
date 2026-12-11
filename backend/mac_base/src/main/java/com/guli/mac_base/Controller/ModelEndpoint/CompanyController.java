@@ -6,6 +6,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @Controller
 @RequestMapping("/company")
 public class CompanyController {
@@ -18,19 +20,25 @@ public class CompanyController {
         this.companyService = companyService;
     }
 
+    @ResponseBody()
+    @GetMapping("/show")
+    public List<CompanyDto> showCompany(){
+        return this.companyService.
+    }
+
     @PostMapping("/add")
     public void addCompany(@RequestBody CompanyDto companyDto){
         this.companyService.addCompany(companyDto);
     }
 
     @PostMapping("/delete")
-    public void deleteCompany(CompanyDto companyDto){
+    public void deleteCompany(@RequestBody CompanyDto companyDto){
         this.companyService.addCompany(companyDto);
     }
 
     @PostMapping("/update")
-    public void updateCompany(CompanyDto companyDto){
-        this.companyService.addCompany(companyDto);
+    public void updateCompany(@RequestBody List<CompanyDto> listCompanyDto){
+
     }
 
 }

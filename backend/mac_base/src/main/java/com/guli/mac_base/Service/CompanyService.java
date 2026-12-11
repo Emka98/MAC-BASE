@@ -6,6 +6,8 @@ import com.guli.mac_base.Repository.CompanyRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public class CompanyService {
 
@@ -30,4 +32,6 @@ public class CompanyService {
     public void updateCompany(CompanyDto companyDto){
     }
 
+    public List<CompanyDto> showompany(CompanyDto companyDto){
+        return this.companyRepository.
 }
