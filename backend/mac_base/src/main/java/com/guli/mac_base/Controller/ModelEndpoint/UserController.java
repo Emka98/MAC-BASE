@@ -44,7 +44,7 @@ public class UserController {
 
     @ResponseBody
     @PostMapping("/update")
-    public boolean updateUser(@RequestBody List<UserDto> userDto) {
-        return true;
+    public boolean updateUser(@RequestBody List<UserDto> userDtoList) {
+        return  this.userService.update(userDtoList);
     }
 }
