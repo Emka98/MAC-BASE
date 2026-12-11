@@ -35,10 +35,10 @@ public class CompanyController {
     public void updateCompany(CompanyDto companyDto){
         this.companyService.addCompany(companyDto);
     }
-
-    @ResponseBody()
-    @GetMapping("/showAll")
-    public List<Company> showComapny(){
-
-    }
+//
+//    @ResponseBody()
+//    @GetMapping("/showAll")
+//    public List<Company> showComapny(){
+//
+//    }
 }

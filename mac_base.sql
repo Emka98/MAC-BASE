@@ -11,7 +11,7 @@ CREATE TABLE users (
     , name VARCHAR(32) NOT NULL UNIQUE
     -- I will use sha256
     , password VARCHAR(64) NOT NULL
-    , role role NOT NULL
+    , role VARCHAR(64) NOT NULL
 );
 
 CREATE TABLE company (

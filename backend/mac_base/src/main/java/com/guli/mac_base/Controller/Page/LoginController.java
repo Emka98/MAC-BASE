@@ -15,20 +15,4 @@ public class LoginController {
     public void setUserService(UserService userService) {
         this.userService = userService;
     }
-
-    @GetMapping()
-    public String Login() {
-        return "Login";
-    }
-
-    @ResponseBody()
-    @PostMapping()
-    public String Login(@RequestParam("username") String username, @RequestParam("password") String password) {
-        if (userService.login(username, password)) {
-            return "Jesteś zalogowany " + username + " " + password;
-        }
-        else {
-            return "/login";
-        }
-    }
 }

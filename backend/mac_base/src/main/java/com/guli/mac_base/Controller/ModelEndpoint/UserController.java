@@ -1,17 +1,21 @@
 package com.guli.mac_base.Controller.ModelEndpoint;
 
 import com.guli.mac_base.Dto.UserDto;
-import com.guli.mac_base.Model.User;
 import com.guli.mac_base.Repository.UserRepository;
 import com.guli.mac_base.Service.UserService;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @Controller
 @RequestMapping("/user")
 public class UserController {
 
+    private static final Logger log = LoggerFactory.getLogger(UserController.class);
     @Autowired
     private UserService userService;
 
@@ -20,22 +24,27 @@ public class UserController {
         this.userService = userService;
     }
 
+    @ResponseBody
     @GetMapping("/show")
-    public void showUsers() {
+    public List<UserDto> showUsers() {
+        return this.userService.showAllUsers();
     }
 
+    @ResponseBody
     @PostMapping("/add")
-    public void addUser() {
+    public boolean addUser(@RequestBody UserDto userDto) {
+        return this.userService.addUser(userDto);
     }
 
+    @ResponseBody
     @PostMapping("/delete")
-    public void deleteUser() {
+    public boolean deleteUser(@RequestBody UserDto userDto) {
+        return this.userService.deleteUser(userDto);
     }
 
+    @ResponseBody
     @PostMapping("/update")
-    public void updateUser() {
+    public boolean updateUser(@RequestBody List<UserDto> userDto) {
+        return true;
     }
-
-
-
 }

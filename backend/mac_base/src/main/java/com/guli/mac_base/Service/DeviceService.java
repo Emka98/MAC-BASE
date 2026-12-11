@@ -29,10 +29,10 @@ public class DeviceService {
 
     public void updateDevice (DeviceDto deviceDto){}
 
-    public List<DeviceDto> showAll(){
-        List<DeviceDto> deviceList = new ArrayList<DeviceDto>();
-        return deviceList;
-    }
+//    public List<DeviceDto> showAll(){
+//        List<DeviceDto> deviceList = new ArrayList<DeviceDto>();
+//        return deviceList;
+//    }
 
     public List<DeviceDto> top10Devices() {
         return this.deviceRepository.findAll().stream()
