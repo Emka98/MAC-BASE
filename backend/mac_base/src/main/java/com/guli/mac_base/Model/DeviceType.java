@@ -28,9 +28,17 @@ public class DeviceType {
     public DeviceType() {
     }
 
+    public DeviceType(Integer deviceTypeId, String name, String description, Set<Company> producers) {
+        this.deviceTypeId = deviceTypeId;
+        this.name = name;
+        this.description = description;
+        this.producers = producers;
+    }
+
     public DeviceType(DeviceTypeDto deviceTypeDto) {
         this.name = deviceTypeDto.getName();
         this.description = deviceTypeDto.getDescription();
+        this.producers = deviceTypeDto.getProducers();
     }
 
     public Integer getDeviceTypeId() {
@@ -63,9 +71,5 @@ public class DeviceType {
 
     public void setProducers(Set<Company> producers) {
         this.producers = producers;
-    }
-
-    public void addToProducers(Company company){
-        this.producers.add(company);
     }
 }

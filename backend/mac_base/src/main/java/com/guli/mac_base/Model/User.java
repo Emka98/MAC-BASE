@@ -1,6 +1,6 @@
 package com.guli.mac_base.Model;
 
-import com.guli.mac_base.Dto.UserDto;
+import com.guli.mac_base.Dto.User.UserDto;
 import jakarta.persistence.*;
 
 @Entity

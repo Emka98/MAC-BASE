@@ -5,6 +5,7 @@ import com.guli.mac_base.Model.MacAddress;
 
 public class MacAddressDto {
 
+    private Integer id;
     private String macAddress;
     private boolean returned;
     private Device device;
@@ -12,15 +13,26 @@ public class MacAddressDto {
     public MacAddressDto() {
     }
 
-    public MacAddressDto(String macAddress, boolean returned, Device device) {
+    public MacAddressDto(Integer id, String macAddress, boolean returned, Device device) {
+        this.id = id;
         this.macAddress = macAddress;
         this.returned = returned;
         this.device = device;
     }
 
     public MacAddressDto(MacAddress macAddress) {
+        this.id = macAddress.getMacAddressId();
         this.macAddress = macAddress.getMacAddress();
         this.returned = macAddress.isReturned();
+        this.device = macAddress.getDevice();
+    }
+
+    public Integer getId() {
+        return id;
+    }
+
+    public void setId(Integer id) {
+        this.id = id;
     }
 
     public String getMacAddress() {

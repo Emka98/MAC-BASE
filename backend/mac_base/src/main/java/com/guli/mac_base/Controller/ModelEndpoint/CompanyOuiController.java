@@ -10,7 +10,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 @RequestMapping("/comapny_oui")
 public class CompanyOuiController {
 
-    @Autowired
     private CompanyOuiService companyOuiService;
 
     @Autowired

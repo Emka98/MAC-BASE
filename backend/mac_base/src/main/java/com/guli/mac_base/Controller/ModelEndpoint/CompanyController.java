@@ -12,8 +12,7 @@ import java.util.List;
 @RequestMapping("/company")
 public class CompanyController {
 
-    @Autowired()
-    private CompanyService companyService;
+    private final CompanyService companyService;
 
     @Autowired()
     public CompanyController(CompanyService companyService) {
@@ -23,7 +22,7 @@ public class CompanyController {
     @ResponseBody()
     @GetMapping("/show")
     public List<CompanyDto> showAllCompany(){
-        return this.companyService.showAllCompany();
+        return companyService.showAllCompany();
     }
 
     @ResponseBody()
@@ -34,12 +33,12 @@ public class CompanyController {
 
     @PostMapping("/delete")
     public boolean deleteCompany(@RequestBody CompanyDto companyDto){
-        return this.companyService.addCompany(companyDto);
+        return companyService.addCompany(companyDto);
     }
 
     @PostMapping("/update")
     public void updateCompany(@RequestBody List<CompanyDto> listCompanyDto){
-
+        return companyService.updateCompany(listCompanyDto);
     }
 
 }

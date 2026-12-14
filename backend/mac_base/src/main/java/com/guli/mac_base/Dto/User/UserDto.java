@@ -1,10 +1,11 @@
-package com.guli.mac_base.Dto;
+package com.guli.mac_base.Dto.User;
 
 import com.guli.mac_base.Model.Role;
 import com.guli.mac_base.Model.User;
 
 public class UserDto {
 
+    private Integer id;
     private String name;
     private String password;
     private Role role;
@@ -12,16 +13,26 @@ public class UserDto {
     public UserDto() {
     }
 
-    public UserDto(String name, String password, Role role) {
+    public UserDto(Integer id, String name, String password, Role role) {
+        this.id = id;
         this.name = name;
         this.password = password;
         this.role = role;
     }
 
     public UserDto(User user) {
-        name = user.getName();
-        password = user.getPassword();
-        role = user.getRole();
+        this.id = user.getId();
+        this.name = user.getName();
+        this.password = user.getPassword();
+        this.role = user.getRole();
+    }
+
+    public Integer getId() {
+        return id;
+    }
+
+    public void setId(Integer id) {
+        this.id = id;
     }
 
     public String getName() {

@@ -9,7 +9,7 @@ import org.springframework.stereotype.Service;
 @Service
 public class CompanyOuiService{
 
-    private CompanyOuiRepository companyOuiRepository;
+    private final CompanyOuiRepository companyOuiRepository;
 
     @Autowired()
     public CompanyOuiService(CompanyOuiRepository companyOuiRepository) {

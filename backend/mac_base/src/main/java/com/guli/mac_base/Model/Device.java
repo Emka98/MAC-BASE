@@ -1,10 +1,7 @@
 package com.guli.mac_base.Model;
-import com.fasterxml.jackson.annotation.JsonManagedReference;
 import com.guli.mac_base.Dto.DeviceDto;
 import jakarta.persistence.*;
 
-
-import java.time.LocalDate;
 import java.util.List;
 
 @Entity

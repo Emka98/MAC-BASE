@@ -8,10 +8,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 @Controller
 public class MacAddressController {
 
-    @Autowired
-    MacAddressService macAddressService;
+    private final MacAddressService macAddressService;
 
-    @Autowired
+    @Autowired()
     MacAddressController(MacAddressService macAddressService) {
         this.macAddressService = macAddressService;
     }

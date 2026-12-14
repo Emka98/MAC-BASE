@@ -1,6 +1,5 @@
 package com.guli.mac_base.Model;
 
-import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.guli.mac_base.Dto.MacAddressDto;
 import jakarta.persistence.*;
 import org.hibernate.annotations.ColumnTransformer;
@@ -32,8 +31,17 @@ public class MacAddress {
     public MacAddress() {
     }
 
+    public MacAddress(Integer macAddressId, String macAddress, boolean returned, Device device) {
+        this.macAddressId = macAddressId;
+        this.macAddress = macAddress;
+        this.returned = returned;
+        this.device = device;
+    }
+
     public MacAddress(MacAddressDto macAddressDto) {
         this.macAddress = macAddressDto.getMacAddress();
+        this.returned = macAddressDto.isReturned();
+        this.device = macAddressDto.getDevice();
     }
 
     public Integer getMacAddressId() {
@@ -60,5 +68,11 @@ public class MacAddress {
         this.returned = returned;
     }
 
+    public Device getDevice() {
+        return device;
+    }
 
+    public void setDevice(Device device) {
+        this.device = device;
+    }
 }
