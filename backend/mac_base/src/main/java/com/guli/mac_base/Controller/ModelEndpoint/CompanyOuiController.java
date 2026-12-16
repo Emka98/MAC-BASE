@@ -1,16 +1,20 @@
 package com.guli.mac_base.Controller.ModelEndpoint;
 
+import com.guli.mac_base.Dto.CompanyOuiDto;
 import com.guli.mac_base.Service.CompanyOuiService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
-@Controller
+import java.util.List;
+
 @RequestMapping("/comapny_oui")
+@Controller
 public class CompanyOuiController {
 
-    private CompanyOuiService companyOuiService;
+    private final CompanyOuiService companyOuiService;
 
     @Autowired
     public CompanyOuiController(CompanyOuiService companyOuiService){
@@ -25,7 +29,8 @@ public class CompanyOuiController {
     public void deleteCompanyOui(){
     }
 
-    @PostMapping("/update")
-    public void updateCompanyOui(){
+    @GetMapping("/getAllCompanyOui")
+    public List<CompanyOuiDto> getAllCompanyOui(){
+        return companyOuiService.getAllCompanyOui();
     }
 }

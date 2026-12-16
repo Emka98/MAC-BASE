@@ -1,14 +1,12 @@
 package com.guli.mac_base.Service;
 
 import com.guli.mac_base.Dto.User.UserDto;
-import com.guli.mac_base.Dto.User.UserUpdateDto;
 import com.guli.mac_base.Model.User;
 import com.guli.mac_base.Repository.UserRepository;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.ResponseBody;
-
 import java.util.List;
 
 @Service
@@ -31,14 +29,9 @@ public class UserService {
                 ifPresent(userRepository::delete);
     }
 
-    @Transactional
-    public void update(UserUpdateDto userUpdateDto) {
-        userRepository.findById(userUpdateDto.getUserDtoOld().getId())
-                .ifPresent(user -> user.update(userUpdateDto.getUserDtoNew()));
-    }
 
     @ResponseBody
-    public List<UserDto> showAllUsers() {
+    public List<UserDto> getAllUser() {
         return userRepository.findAll()
                 .stream()
                 .map(UserDto::new)

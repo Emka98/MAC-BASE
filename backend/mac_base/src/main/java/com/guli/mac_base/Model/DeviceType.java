@@ -36,6 +36,7 @@ public class DeviceType {
     }
 
     public DeviceType(DeviceTypeDto deviceTypeDto) {
+        this.deviceTypeId = deviceTypeDto.getId();
         this.name = deviceTypeDto.getName();
         this.description = deviceTypeDto.getDescription();
         this.producers = deviceTypeDto.getProducers();

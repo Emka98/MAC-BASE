@@ -6,6 +6,8 @@ import com.guli.mac_base.Repository.CompanyOuiRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public class CompanyOuiService{
 
@@ -18,12 +20,17 @@ public class CompanyOuiService{
 
     public void addCompanyOui(CompanyOuiDto companyOuiDto){
         CompanyOui companyOui = new CompanyOui(companyOuiDto);
-        this.companyOuiRepository.save(companyOui);
+        companyOuiRepository.save(companyOui);
     }
 
     public void deleteComapanyOui(CompanyOuiDto companyOuiDto){
+        companyOuiRepository.deleteById(companyOuiDto.getId());
     }
 
-    public void updateComapnyOui(CompanyOuiDto companyOuiDto){}
+    public List<CompanyOuiDto> getAllCompanyOui(){
+        return companyOuiRepository.findAll().stream().map(CompanyOuiDto::new).toList();
+    }
+
+
 
 }

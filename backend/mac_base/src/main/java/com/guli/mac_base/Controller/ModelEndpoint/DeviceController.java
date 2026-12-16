@@ -19,23 +19,26 @@ public class DeviceController {
         this.deviceService = deviceService;
     }
 
-    @ResponseBody()
-    @GetMapping("/show_10_devices")
-    public List<DeviceDto> show10Device(){
-        return this.deviceService.top10Devices();
-    }
-
     @PostMapping("/add")
     public void addDevice(@RequestBody DeviceDto deviceDto){
-        this.deviceService.addDevice(deviceDto);
+        deviceService.addDevice(deviceDto);
     }
 
     @PostMapping("/delete")
     public void deleteDevice(DeviceDto deviceDto){
-        this.deviceService.deleteDevice(deviceDto);
+        deviceService.deleteDevice(deviceDto);
     }
 
-    @PostMapping("/update")
-    public void updateDevice(DeviceDto deviceDto){ }
+    @ResponseBody()
+    @GetMapping("/getAll10Devices")
+    public List<DeviceDto> all10Device(){
+        return deviceService.top10Devices();
+    }
+
+    @GetMapping("/getAllDevice")
+    public List<DeviceDto> getAllDevice(){
+        return deviceService.getAllDevice();
+    }
+
 
 }
