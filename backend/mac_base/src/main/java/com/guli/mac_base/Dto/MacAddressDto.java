@@ -58,4 +58,17 @@ public class MacAddressDto {
     public void setDevice(Device device) {
         this.device = device;
     }
+
+    public Long macAddressToLong() {
+               String hex = this.macAddress.replace("[:\\-.]","");
+               return Long.parseLong(hex, 16);
+    }
+
+    public static String longToMac(long value) {
+        if (value < 0 || value > 0xFFFFFFFFFFFFL) {
+            throw new IllegalArgumentException("Value out of 48-bit range: " + value);
+        }
+        return String.format("%012X", value).replaceAll("(?<=..)(?=.)", ":");
+    }
+
 }

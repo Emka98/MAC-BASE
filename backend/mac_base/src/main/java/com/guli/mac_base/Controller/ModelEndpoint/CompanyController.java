@@ -31,7 +31,7 @@ public class CompanyController {
 
     @ResponseBody()
     @GetMapping("/getAllCompany")
-    public List<CompanyDto> showAllCompany(){
+    public List<CompanyDto> getAllCompany(){
         return companyService.getAllCompany();
     }
 }

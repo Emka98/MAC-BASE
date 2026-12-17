@@ -1,9 +1,11 @@
 package com.guli.mac_base.Service;
 
 import com.guli.mac_base.Dto.DeviceDto.DeviceDto;
+import com.guli.mac_base.Dto.DeviceDto.DeviceDtoNew;
 import com.guli.mac_base.Dto.DeviceDto.DeviceManyDto;
 import com.guli.mac_base.Model.Device;
 import com.guli.mac_base.Repository.DeviceRepository;
+import com.guli.mac_base.Repository.MacAddressRepository;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -13,17 +15,17 @@ import java.util.List;
 public class DeviceService {
 
     private final DeviceRepository deviceRepository;
+    private final MacAddressRepository macAddressRepository;
 
     @Autowired
-    public DeviceService(DeviceRepository deviceRepository) {
+    public DeviceService(DeviceRepository deviceRepository,  MacAddressRepository macAddressRepository) {
         this.deviceRepository = deviceRepository;
+        this.macAddressRepository = macAddressRepository;
     }
 
     @Transactional
-    public void addDevice(DeviceDto deviceDto) {
-        Device deviceNew = new Device(deviceDto);
+    public void addDevice(DeviceDtoNew deviceDtoNew) {
 
-        deviceRepository.save(new Device(deviceDto));
     }
 
     @Transactional

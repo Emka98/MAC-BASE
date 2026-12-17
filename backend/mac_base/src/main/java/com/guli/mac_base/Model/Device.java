@@ -1,5 +1,6 @@
 package com.guli.mac_base.Model;
 import com.guli.mac_base.Dto.DeviceDto.DeviceDto;
+import com.guli.mac_base.Dto.DeviceDto.DeviceDtoNew;
 import jakarta.persistence.*;
 
 import java.util.List;
@@ -24,17 +25,9 @@ public class Device {
     public Device() {
     }
 
-    public Device(Integer deviceId, Integer serialNumber, DeviceType deviceType, List<MacAddress> macAddressList) {
-        this.deviceId = deviceId;
-        this.serialNumber = serialNumber;
-        this.deviceType = deviceType;
-        this.macAddressList = macAddressList;
-    }
-
-    public Device(DeviceDto deviceDto) {
-        this.serialNumber = deviceDto.getSerialNumber();
-        this.deviceType = deviceDto.getDeviceType();
-        this.macAddressList = deviceDto.getMacAddressList();
+    public Device(DeviceDtoNew deviceDtoNew) {
+        this.serialNumber = deviceDtoNew.getSerialNumber();
+        this.deviceType = deviceDtoNew.getDeviceType();
     }
 
     public Integer getDeviceId() {
