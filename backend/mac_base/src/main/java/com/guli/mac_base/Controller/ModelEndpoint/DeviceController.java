@@ -1,6 +1,7 @@
 package com.guli.mac_base.Controller.ModelEndpoint;
 
-import com.guli.mac_base.Dto.DeviceDto;
+import com.guli.mac_base.Dto.DeviceDto.DeviceDto;
+import com.guli.mac_base.Dto.DeviceDto.DeviceManyDto;
 import com.guli.mac_base.Service.DeviceService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -24,6 +25,11 @@ public class DeviceController {
         deviceService.addDevice(deviceDto);
     }
 
+    @PostMapping("/addMany")
+    public void addManyDevice(@RequestBody DeviceManyDto deviceManyDto){
+        deviceService.addManyDevice(deviceManyDto);
+    }
+
     @PostMapping("/delete")
     public void deleteDevice(DeviceDto deviceDto){
         deviceService.deleteDevice(deviceDto);
@@ -35,10 +41,9 @@ public class DeviceController {
         return deviceService.top10Devices();
     }
 
+    @ResponseBody()
     @GetMapping("/getAllDevice")
     public List<DeviceDto> getAllDevice(){
         return deviceService.getAllDevice();
     }
-
-
 }

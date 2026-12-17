@@ -5,13 +5,14 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 @Controller
 @RequestMapping("/add_mac_one_time")
 public class AddMacOneTimeController {
 
-    private DeviceService deviceService;
+    private final DeviceService deviceService;
 
     @Autowired
     public AddMacOneTimeController(DeviceService deviceService) {
@@ -19,7 +20,7 @@ public class AddMacOneTimeController {
     }
 
     @GetMapping()
-    public String AddMacOneTime(Model model) {
+    public String MacOneTime(Model model) {
         model.addAttribute("devices", deviceService.top10Devices());
         return "AddMacOneTime";
     }

@@ -1,13 +1,12 @@
 package com.guli.mac_base.Service;
 
-import com.guli.mac_base.Dto.DeviceDto;
+import com.guli.mac_base.Dto.DeviceDto.DeviceDto;
+import com.guli.mac_base.Dto.DeviceDto.DeviceManyDto;
 import com.guli.mac_base.Model.Device;
 import com.guli.mac_base.Repository.DeviceRepository;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.ResponseBody;
-
 import java.util.List;
 
 @Service
@@ -22,7 +21,18 @@ public class DeviceService {
 
     @Transactional
     public void addDevice(DeviceDto deviceDto) {
+        Device deviceNew = new Device(deviceDto);
+
         deviceRepository.save(new Device(deviceDto));
+    }
+
+    @Transactional
+    public void addManyDevice(DeviceManyDto deviceManyDto) {
+        DeviceDto deviceDto  = deviceManyDto.getDeviceDto();
+        for(int i = 0; i <= deviceManyDto.getAmountDevice(); i++){
+            deviceDto.setSerialNumber(deviceDto.getSerialNumber() + i );
+            deviceRepository.save(new Device(deviceDto));
+        }
     }
 
     @Transactional
@@ -30,13 +40,15 @@ public class DeviceService {
         deviceRepository.deleteById(deviceDto.getId());
     }
 
-    @ResponseBody
     public List<DeviceDto> getAllDevice(){
-        return deviceRepository.findAll().stream().map(DeviceDto::new).toList();
+        return deviceRepository.findAll()
+                .stream()
+                .map(DeviceDto::new)
+                .toList();
     }
 
     public List<DeviceDto> top10Devices() {
-        return this.deviceRepository.findAll().stream()
+        return deviceRepository.findAll().stream()
                 .limit(10)
                 .map(DeviceDto::new)
                 .toList();

@@ -1,5 +1,5 @@
 package com.guli.mac_base.Model;
-import com.guli.mac_base.Dto.DeviceDto;
+import com.guli.mac_base.Dto.DeviceDto.DeviceDto;
 import jakarta.persistence.*;
 
 import java.util.List;

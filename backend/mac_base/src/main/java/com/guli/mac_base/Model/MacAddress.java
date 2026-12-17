@@ -1,5 +1,6 @@
 package com.guli.mac_base.Model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.guli.mac_base.Dto.MacAddressDto;
 import jakarta.persistence.*;
 import org.hibernate.annotations.ColumnTransformer;
@@ -26,6 +27,7 @@ public class MacAddress {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "device_id")
+    @JsonIgnore
     private Device device;
 
     public MacAddress() {
