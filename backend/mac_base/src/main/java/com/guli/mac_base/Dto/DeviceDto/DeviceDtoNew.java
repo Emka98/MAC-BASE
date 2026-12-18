@@ -13,7 +13,6 @@ public class DeviceDtoNew {
     public DeviceDtoNew(Integer serialNumber, DeviceType deviceType) {
         this.serialNumber = serialNumber;
         this.deviceType = deviceType;
-
     }
 
     public Integer getSerialNumber() {

@@ -1,6 +1,7 @@
 package com.guli.mac_base.Controller.ModelEndpoint;
 
 import com.guli.mac_base.Dto.DeviceDto.DeviceDto;
+import com.guli.mac_base.Dto.DeviceDto.DeviceDtoNew;
 import com.guli.mac_base.Dto.DeviceDto.DeviceManyDto;
 import com.guli.mac_base.Service.DeviceService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,8 +22,8 @@ public class DeviceController {
     }
 
     @PostMapping("/add")
-    public void addDevice(@RequestBody DeviceDto deviceDto){
-        deviceService.addDevice(deviceDto);
+    public void addDevice(@RequestBody DeviceDtoNew deviceDtoNew){
+        deviceService.addDevice(deviceDtoNew);
     }
 
     @PostMapping("/addMany")

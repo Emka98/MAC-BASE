@@ -17,29 +17,26 @@ public class DeviceType {
     @Column(length = 64, nullable = false, unique = true)
     private String name;
     private String description;
-    @ManyToMany()
-    @JoinTable(
-            name = "device_type_producer",
-            joinColumns = @JoinColumn(name = "device_type_id"),
-            inverseJoinColumns = @JoinColumn(name = "company_id")
-    )
-    private Set<Company> producers = new HashSet<Company>();
+    @OneToOne
+    @JoinColumn(name = "company_id")
+    private Company company;
+
 
     public DeviceType() {
     }
 
-    public DeviceType(Integer deviceTypeId, String name, String description, Set<Company> producers) {
+    public DeviceType(Integer deviceTypeId, String name, String description, Company company) {
         this.deviceTypeId = deviceTypeId;
         this.name = name;
         this.description = description;
-        this.producers = producers;
+        this.company = company;
     }
 
     public DeviceType(DeviceTypeDto deviceTypeDto) {
         this.deviceTypeId = deviceTypeDto.getId();
         this.name = deviceTypeDto.getName();
         this.description = deviceTypeDto.getDescription();
-        this.producers = deviceTypeDto.getProducers();
+        this.company = deviceTypeDto.getCompany();
     }
 
     public Integer getDeviceTypeId() {
@@ -66,11 +63,11 @@ public class DeviceType {
         this.description = description;
     }
 
-    public Set<Company> getProducers() {
-        return producers;
+    public Company getCompany() {
+        return company;
     }
 
-    public void setProducers(Set<Company> producers) {
-        this.producers = producers;
+    public void setCompany(Company company) {
+        this.company = company;
     }
 }

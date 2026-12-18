@@ -21,7 +21,7 @@ public class UserDto {
     }
 
     public UserDto(User user) {
-        this.id = user.getId();
+        this.id = user.getUserId();
         this.name = user.getName();
         this.password = user.getPassword();
         this.role = user.getRole();

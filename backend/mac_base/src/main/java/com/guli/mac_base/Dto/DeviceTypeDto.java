@@ -3,30 +3,28 @@ package com.guli.mac_base.Dto;
 import com.guli.mac_base.Model.Company;
 import com.guli.mac_base.Model.DeviceType;
 
-import java.util.Set;
-
 public class DeviceTypeDto {
 
     private Integer id;
     private String name;
     private String description;
-    private Set<Company> producers;
+    private Company company;
 
     public DeviceTypeDto() {
     }
 
-    public DeviceTypeDto(Integer id, String name, String description, Set<Company> producers) {
+    public DeviceTypeDto(Integer id, String name, String description, Company company) {
         this.id = id;
         this.name = name;
         this.description = description;
-        this.producers = producers;
+        this.company = company;
     }
 
     public DeviceTypeDto(DeviceType deviceType) {
         this.id = deviceType.getDeviceTypeId();
         this.name = deviceType.getName();
         this.description = deviceType.getDescription();
-        this.producers = deviceType.getProducers();
+        this.company = deviceType.getCompany();
     }
 
     public Integer getId() {
@@ -53,11 +51,11 @@ public class DeviceTypeDto {
         this.description = description;
     }
 
-    public Set<Company> getProducers() {
-        return producers;
+    public Company getCompany() {
+        return company;
     }
 
-    public void setProducers(Set<Company> producers) {
-        this.producers = producers;
+    public void setCompany(Company company) {
+        this.company = company;
     }
 }

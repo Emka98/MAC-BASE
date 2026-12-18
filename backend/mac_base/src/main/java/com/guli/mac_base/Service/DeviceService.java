@@ -4,11 +4,14 @@ import com.guli.mac_base.Dto.DeviceDto.DeviceDto;
 import com.guli.mac_base.Dto.DeviceDto.DeviceDtoNew;
 import com.guli.mac_base.Dto.DeviceDto.DeviceManyDto;
 import com.guli.mac_base.Model.Device;
+import com.guli.mac_base.Model.MacAddress;
 import com.guli.mac_base.Repository.DeviceRepository;
 import com.guli.mac_base.Repository.MacAddressRepository;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -25,8 +28,13 @@ public class DeviceService {
 
     @Transactional
     public void addDevice(DeviceDtoNew deviceDtoNew) {
-
+        List<MacAddress> macAddressList = macAddressRepository.findByCompanyOuiAndReturnedIsTrue(deviceDtoNew
+                .getDeviceType()
+                .getCompany()
+                .getOui());
     }
+
+
 
     @Transactional
     public void addManyDevice(DeviceManyDto deviceManyDto) {

@@ -15,20 +15,15 @@ public class UserService {
     private final UserRepository userRepository;
 
     @Autowired()
-    public UserService(UserRepository userRepository) {
-        this.userRepository = userRepository;
-    }
+    public UserService(UserRepository userRepository) {this.userRepository = userRepository;}
 
-    public void addUser(UserDto userDto){
-        userRepository.save(new User(userDto));
-    }
+    public void addUser(UserDto userDto){userRepository.save(new User(userDto));}
 
     @Transactional
     public void deleteUser(UserDto userDto) {
         userRepository.findById(userDto.getId()).
                 ifPresent(userRepository::delete);
     }
-
 
     @ResponseBody
     public List<UserDto> getAllUser() {

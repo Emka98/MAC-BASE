@@ -1,7 +1,7 @@
 package com.guli.mac_base.Model;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.guli.mac_base.Dto.MacAddressDto;
+import com.guli.mac_base.Dto.MacAddressDto.MacAddressDtoNew;
 import jakarta.persistence.*;
 import org.hibernate.annotations.ColumnTransformer;
 
@@ -10,7 +10,6 @@ public class MacAddress {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "mac_address_id")
     private Integer macAddressId;
 
     @Column(
@@ -25,25 +24,32 @@ public class MacAddress {
     @Column(nullable = false)
     private boolean returned = false;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "device_id")
     @JsonIgnore
+    @ManyToOne()
+    @JoinColumn(name = "device_id")
     private Device device;
+
+    @OneToOne
+    @JoinColumn(name = "company_id")
+    private Company company;
 
     public MacAddress() {
     }
 
-    public MacAddress(Integer macAddressId, String macAddress, boolean returned, Device device) {
+    public MacAddress(Integer macAddressId, String macAddress, boolean returned, Device device, Company company) {
         this.macAddressId = macAddressId;
         this.macAddress = macAddress;
         this.returned = returned;
         this.device = device;
+        this.company = company;
     }
 
-    public MacAddress(MacAddressDto macAddressDto) {
-        this.macAddress = macAddressDto.getMacAddress();
-        this.returned = macAddressDto.isReturned();
-        this.device = macAddressDto.getDevice();
+    public MacAddress(MacAddressDtoNew macAddressDtoNew) {
+        this.macAddressId = macAddressDtoNew.getMacAddressId();
+        this.macAddress = macAddressDtoNew.getMacAddress();
+        this.returned = macAddressDtoNew.isReturned();
+        this.device =  macAddressDtoNew.getDevice();
+        this.company = macAddressDtoNew.getCompany();
     }
 
     public Integer getMacAddressId() {
@@ -76,5 +82,13 @@ public class MacAddress {
 
     public void setDevice(Device device) {
         this.device = device;
+    }
+
+    public Company getCompany() {
+        return company;
+    }
+
+    public void setCompany(Company company) {
+        this.company = company;
     }
 }

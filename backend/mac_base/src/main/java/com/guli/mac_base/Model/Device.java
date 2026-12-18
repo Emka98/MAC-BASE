@@ -1,8 +1,7 @@
 package com.guli.mac_base.Model;
-import com.guli.mac_base.Dto.DeviceDto.DeviceDto;
+
 import com.guli.mac_base.Dto.DeviceDto.DeviceDtoNew;
 import jakarta.persistence.*;
-
 import java.util.List;
 
 @Entity
@@ -61,6 +60,4 @@ public class Device {
     public void setMacAddressList(List<MacAddress> macAddressList) {
         this.macAddressList = macAddressList;
     }
-
-
 }
