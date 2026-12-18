@@ -6,5 +6,6 @@ import java.util.List;
 
 public interface MacAddressRepository extends JpaRepository<MacAddress, Integer> {
     List<MacAddress> findByCompanyOuiAndReturnedIsTrue(String companyOui);
+    Integer countByCompanyOuiAndReturnedIsTrue(String company_oui);
 
 }

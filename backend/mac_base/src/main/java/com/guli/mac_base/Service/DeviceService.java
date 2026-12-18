@@ -28,13 +28,19 @@ public class DeviceService {
 
     @Transactional
     public void addDevice(DeviceDtoNew deviceDtoNew) {
+        
+
+        Integer amountOfReturned = macAddressRepository.countByCompanyOuiAndReturnedIsTrue()
+
+
         List<MacAddress> macAddressList = macAddressRepository.findByCompanyOuiAndReturnedIsTrue(deviceDtoNew
                 .getDeviceType()
                 .getCompany()
                 .getOui());
+
+
+
     }
-
-
 
     @Transactional
     public void addManyDevice(DeviceManyDto deviceManyDto) {
